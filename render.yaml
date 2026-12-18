@@ -1,0 +1,19 @@
+# Exported from Render on 2026-12-18T02:56:58Z
+version: "1"
+projects:
+- name: My project Mobile Expense
+  environments:
+  - name: Production
+    services:
+    - type: web
+      name: nse-proxy-1
+      runtime: node
+      repo: https://github.com/Harshp2405/nse-proxy
+      plan: free
+      envVars:
+      - key: PATH_SECRET
+        sync: false
+      region: oregon
+      buildCommand: npm install
+      startCommand: npm run start
+      autoDeployTrigger: commit
